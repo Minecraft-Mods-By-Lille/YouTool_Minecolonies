@@ -1,0 +1,119 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.28-beta'
+}
+
+version = project.mod_version
+group = "net.${project.mod_id}"
+base.archivesName = project.mod_name
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Game tests: part of the dev runs, not of the jar
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    gametestImplementation.extendsFrom implementation
+}
+
+repositories {
+    maven {
+        name = 'LDT Team (MineColonies)'
+        url = 'https://ldtteam.jfrog.io/ldtteam/modding'
+        content { includeGroup 'com.ldtteam' }
+    }
+    maven {
+        name = 'BlameJared (JEI)'
+        url = 'https://maven.blamejared.com'
+        content {
+            includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config'
+        }
+    }
+}
+
+dependencies {
+    // Not transitive: the exact versions are chosen in gradle.properties
+    implementation("com.ldtteam:minecolonies:${minecolonies_version}") { transitive = false }
+    implementation("com.ldtteam:structurize:${structurize_version}") { transitive = false }
+    implementation("com.ldtteam:blockui:${blockui_version}") { transitive = false }
+    implementation("com.ldtteam:domum-ornamentum:${domum_ornamentum_version}:main") { transitive = false }
+    runtimeOnly("com.ldtteam:multipiston:${multipiston_version}") { transitive = false }
+    runtimeOnly("mezz.jei:jei-1.21.1-neoforge:${jei_version}") { transitive = false }
+    runtimeOnly("net.mezzdev.config:mezz_config-1.21.1-neoforge:${jei_config_version}") { transitive = false }
+}
+
+def gameTestNamespaces = "${project.mod_id},minecraft" // minecraft: the tests use a vanilla structure template
+
+neoForge {
+    version = project.neoforge_version
+
+    addModdingDependenciesTo sourceSets.gametest
+
+    parchment {
+        minecraftVersion = project.minecraft_version
+        mappingsVersion = project.parchment_mappings_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', gameTestNamespaces
+        }
+
+        server {
+            server()
+            gameDirectory = file('run/server')
+            programArgument '--nogui'
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest')
+            jvmArgument '-Xmx4G'
+            systemProperty 'neoforge.enabledGameTestNamespaces', gameTestNamespaces
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
+}
+
+// Every game test run starts with a new world
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete 'run/gametest/world' }
+}
+
+// build does not compile extra source sets by itself
+tasks.named('check') { dependsOn 'gametestClasses' }
+
+processResources {
+    var replaceProperties = [
+        minecraft_version_range   : project.minecraft_version_range,
+        neoforge_version_range    : project.neoforge_version_range,
+        loader_version_range      : project.loader_version_range,
+        minecolonies_version_range: project.minecolonies_version_range,
+        mod_id                    : project.mod_id,
+        mod_name                  : project.mod_name,
+        mod_license               : project.mod_license,
+        mod_version               : project.mod_version,
+        mod_authors               : project.mod_authors,
+        mod_description           : project.mod_description,
+        mod_credits               : project.mod_credits,
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand replaceProperties
+    }
+}
