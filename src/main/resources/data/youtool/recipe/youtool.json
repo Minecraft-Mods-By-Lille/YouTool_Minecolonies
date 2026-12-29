@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  F",
+    " G ",
+    "I  "
+  ],
+  "key": {
+    "F": { "item": "minecraft:feather" },
+    "G": { "item": "minecraft:gold_ingot" },
+    "I": { "item": "minecraft:ink_sac" }
+  },
+  "result": { "id": "youtool:youtool", "count": 1 }
+}

@@ -35,6 +35,16 @@ public class YouToolGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void toolCanBeCrafted(GameTestHelper helper) {
+        var recipe = helper.getLevel().getRecipeManager().byKey(ModItems.YOUTOOL.getId());
+        helper.assertTrue(recipe.isPresent()
+                && recipe.get().value().getResultItem(helper.getLevel().registryAccess()).is(ModItems.YOUTOOL.get()),
+                "The YouTool recipe did not load");
+        helper.assertTrue(helper.getLevel().getServer().getAdvancements()
+                .get(ModItems.YOUTOOL.getId().withPrefix("recipes/tools/")) != null, "The recipe unlock did not load");
+        helper.succeed();
+    }
     /** Shows how to make a colony with a hut in a test, and how to find the hut from its block. */
     @GameTest(template = TEMPLATE)
     public static void restaurantMenuCanBeRead(GameTestHelper helper) {

@@ -9,27 +9,27 @@
 
 ## The tool
 
-- [ ] Decide its look and name (wand or something else)
-- [ ] A way to choose what it does
-- [ ] Crafting recipe
-- [ ] Own texture
+- [x] Decide its look: a quill wand
+- [x] A way to choose what it does: it decides by what you click
+- [x] Crafting recipe
+- [x] Own texture
 
 ## Copy hut settings
 
-- [ ] Read the settings of one hut
-- [ ] Give them to other huts
-- [ ] Tell the player what was copied and what did not fit
+- [x] Read the settings of one hut
+- [x] Give them to other huts
+- [x] Tell the player what was copied and what did not fit
 
 ## Citizen info
 
-- [ ] Show a citizen's details on screen
+- [x] Show a citizen's details on screen
 
 ## Production lines
 
-- [ ] Read the menu of a restaurant
-- [ ] Set up bakery and kitchen with the matching recipes
-- [ ] Other huts that belong to the line
-- [ ] Tell the player what is missing: hut level, research, recipe slots, raw materials
+- [x] Read the menu of a restaurant
+- [x] Set up bakery and kitchen with the matching recipes
+- [x] Other huts that belong to the line: any hut that can be taught recipes, one click each
+- [x] Tell the player what is missing: hut level, research, recipe slots, raw materials
 
 ## Before a first release
 

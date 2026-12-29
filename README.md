@@ -2,13 +2,15 @@
 
 An addon for [MineColonies](https://github.com/ldtteam/minecolonies) on Minecraft 1.21.1 (NeoForge). One tool in your hand that saves you the clicking from hut to hut.
 
-**In early development.** The project is set up, the functions below are not built yet. There is nothing to download.
+**In early development.** The functions below are built and being tested. There is no download yet.
 
-## Planned
+## What it does
 
-- **Copy hut settings:** use the tool on one hut, then on others, to give them the same settings
-- **Citizen info:** use it on a citizen to see their details on screen
-- **Production lines:** use it on a restaurant to read the menu, then on the bakery, the kitchen and other huts to set them up with the matching recipes
+- **Copy hut settings:** sneak and right click a hut to remember it, then right click another hut to give it the same settings
+- **Citizen info:** right click a citizen to see their job, home, skills, happiness, food and health
+- **Production lines:** remember a restaurant the same way, then right click a kitchen, bakery or farm to teach it the recipes it can make for the menu
+
+Craft it from an ink sac (bottom left), a gold ingot (middle) and a feather (top right).
 
 ## Requirements
 

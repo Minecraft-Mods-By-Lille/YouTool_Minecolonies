@@ -1,0 +1,25 @@
+<window size="240 184" pause="false" lightbox="false">
+    <!-- Drawn by code: no pictures. Wide enough for a hut name of 25 letters, the most MineColonies lets you type. -->
+    <gradient size="240 184" pos="0 0" gradientstart="rgba(48, 40, 32, 0.95)" gradientend="rgba(24, 20, 16, 0.95)"/>
+    <box size="240 184" pos="0 0" linewidth="1" color="rgba(198, 166, 110, 1.0)"/>
+
+    <text id="name" size="224 11" pos="8 7" color="yellow" textalign="MIDDLE"/>
+    <text id="job" size="224 11" pos="8 23" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="home" size="224 11" pos="8 35" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="work" size="224 11" pos="8 47" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="happiness" size="224 11" pos="8 59" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="food" size="224 11" pos="8 71" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="health" size="224 11" pos="8 83" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="skills" size="224 11" pos="8 99" color="yellow" textalign="MIDDLE_LEFT"/>
+    <text id="athletics" size="110 11" pos="8 111" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="strength" size="110 11" pos="8 122" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="dexterity" size="110 11" pos="8 133" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="agility" size="110 11" pos="8 144" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="stamina" size="110 11" pos="8 155" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="mana" size="110 11" pos="8 166" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="adaptability" size="110 11" pos="124 111" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="focus" size="110 11" pos="124 122" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="creativity" size="110 11" pos="124 133" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="knowledge" size="110 11" pos="124 144" color="white" textalign="MIDDLE_LEFT"/>
+    <text id="intelligence" size="110 11" pos="124 155" color="white" textalign="MIDDLE_LEFT"/>
+</window>
